@@ -10,11 +10,13 @@ import {
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  onLogout: () => void;
 }
 
 export default function Sidebar({
   activeTab,
-  setActiveTab
+  setActiveTab,
+  onLogout
 }: SidebarProps) {
   return (
     <aside style={styles.sidebar}>
@@ -65,6 +67,7 @@ export default function Sidebar({
       {/* Logout */}
       <button
         style={styles.logoutBtn}
+        onClick={onLogout}
         onMouseEnter={(e) => {
           e.currentTarget.style.background = 'rgba(239,68,68,0.12)';
           e.currentTarget.style.border = '1px solid rgba(239,68,68,0.25)';

@@ -16,7 +16,8 @@ import {
   ShieldCheck,
   RefreshCw,
   Sliders,
-  TrendingUp
+  TrendingUp,
+  LogOut
 } from 'lucide-react';
 
 const YOUR_COMPUTER_IP = '192.168.1.35';
@@ -50,7 +51,11 @@ interface LogEntry {
   type: 'info' | 'success' | 'warning';
 }
 
-export default function Dashboard() {
+interface DashboardProps {
+  onLogout: () => void;
+}
+
+export default function Dashboard({ onLogout }: DashboardProps) {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [prediction, setPrediction] = useState<PredictionData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -198,7 +203,7 @@ export default function Dashboard() {
 
   return (
     <div style={styles.appContainer}>
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} onLogout={onLogout} />
 
       <div style={styles.workspaceBody}>
         {error && (
@@ -345,10 +350,16 @@ export default function Dashboard() {
                   <p style={styles.actionCardDesc}>SSL/TLS secure array layer secure</p>
                 </div>
               </div>
-              <button style={styles.actionInteractiveBtn} onClick={() => fetchCentralData()}>
-                <RefreshCw size={18} color="#0284c7" />
-                <span style={{ fontWeight: '600', fontSize: '13px', color: '#0f172a' }}>Force Gateway Synchronization</span>
-              </button>
+              <div style={{ display: 'flex', gap: '12px' }}>
+                <button style={{ ...styles.actionInteractiveBtn, flex: 1 }} onClick={() => fetchCentralData()}>
+                  <RefreshCw size={16} color="#0284c7" />
+                  <span style={{ fontWeight: '600', fontSize: '13px', color: '#0f172a' }}>Force Sync</span>
+                </button>
+                <button style={{ ...styles.actionInteractiveLogoutBtn, flex: 1 }} onClick={onLogout}>
+                  <LogOut size={16} color="#dc2626" />
+                  <span style={{ fontWeight: '600', fontSize: '13px', color: '#991b1b' }}>Terminate Session</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -583,7 +594,7 @@ const styles = {
   floaterPos4: { bottom: '30%', right: '15%' },
   chartMockCanvas: {
     height: '260px',
-    backgroundColor: '#0f172a', // Styled to look dark like true dynamic trading screens
+    backgroundColor: '#0f172a', 
     borderRadius: '12px',
     position: 'relative' as const,
     overflow: 'hidden'
@@ -663,6 +674,19 @@ const styles = {
     gap: '8px',
     backgroundColor: '#ffffff',
     border: '1px solid #cbd5e1',
+    padding: '12px',
+    borderRadius: '12px',
+    cursor: 'pointer',
+    transition: 'background 0.2s',
+    outline: 'none'
+  },
+  actionInteractiveLogoutBtn: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '8px',
+    backgroundColor: '#fef2f2',
+    border: '1px solid #fee2e2',
     padding: '12px',
     borderRadius: '12px',
     cursor: 'pointer',
